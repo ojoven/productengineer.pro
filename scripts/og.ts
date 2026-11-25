@@ -102,8 +102,11 @@ if (!only || only === 'fieldwork') {
   mkdirSync(join(out, 'fieldwork'), { recursive: true });
   for (const e of loadEditorial().fieldwork) {
     const d = e.data;
-    if (d.placeholder || d.draft || !('subjects' in d)) continue;
-    if (!d.subjects[0]?.logo && !d.person?.avatar) continue;
+    if (d.placeholder || d.draft) continue;
+    // a profile can be about a person only, with no product: the avatar is enough
+    const logo = 'subjects' in d ? d.subjects?.[0]?.logo : undefined;
+    const avatar = 'person' in d ? d.person?.avatar : undefined;
+    if (!logo && !avatar) continue;
     jobs.push({ file: `fieldwork/${e.id}.jpg`, html: entryCard(e) });
   }
 }
