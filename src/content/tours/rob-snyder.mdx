@@ -1,0 +1,291 @@
+{/* Quick tour of /in-practice/rob-snyder/. One <Stop> per skill of the coverage, in the same order.
+    Facts as in the profile: Rob Snyder on Lenny's Podcast (25 Oct 2026), robsnyder.org and his newsletter
+    (read 26 Nov 2026). The startups are mostly unnamed, so their stories are Rob's account.
+    <Hot> marks my opinion. */}
+
+<Stop skill="jobs-to-be-done">
+The P of PULL is a project on the buyer's to-do list. Rob compares it to a job to be done: "I want to hire more employees", not "I want to buy recruitment software".
+
+<Hot>For engineers this is the line between a feature request and a project. A request names a solution. Ask what it is for, and you hear the project.</Hot>
+</Stop>
+
+<Stop skill="problem-severity">
+The U asks why now. Financial advisors must put meeting notes in their CRM, and without them, Rob said, "they could go to jail". Insurance agents have the same project and no such rule. Only the advisors bought Jump.
+
+<Compare
+  subjects={['Financial advisors', 'Insurance agents']}
+  highlight={0}
+  rows={[
+    { label: 'Unavoidable', values: ['Notes must go into the CRM', 'Nothing requires them'] },
+    { label: 'What happened', values: ['They pulled the product', 'Fine as they are'] },
+  ]}
+/>
+
+<Hot>Regulation is the cleanest U there is: someone else has already made the problem impossible to ignore.</Hot>
+</Stop>
+
+<Stop skill="substitutes">
+The two Ls are every option the buyer considered, including hiring someone, the team and doing nothing, and why each one falls short. A buyer with good-enough options says they are already on it, "working with Claude Code on it".
+
+<Hot>In 2026 "we will build it ourselves with an agent" is an option for every technical buyer. A product for engineers has to beat that, not only the competitor.</Hot>
+</Stop>
+
+<Stop skill="pain-points">
+Rob's own startup had "hair on fire" pain points, a differentiated product and design partners, and then two years without sales. Buyers agreed with the pain and kept their priorities.
+
+<Hot>A pain point is an opinion about the past. A project is a plan for this quarter. Only one of them has a budget.</Hot>
+</Stop>
+
+<Stop skill="ideal-customer-profile">
+Pull belongs to a person, not a company. Not SpaceX, but "the head of legal at SpaceX who has a project on her to-do list". Not "mid-market private equity", but a partner trying to do one specific thing.
+
+<Hot>A profile that fits in a company filter of a CRM describes a market, not a customer. Rob's version needs a role and a to-do list.</Hot>
+</Stop>
+
+<Stop skill="field-studies">
+A friend with no idea rode along with solar panel installers, then independent physical therapists, for days at a time. He even looked at buying a physical therapy franchise, which let him see its P&L.
+
+<Hot>Reading a customer's P&L is field research most engineers never do. It shows where the money and the pressure are.</Hot>
+</Stop>
+
+<Stop skill="problem-statements">
+The pull hypothesis is one slide: the project, why it has to happen now, the options and why they fall short, in the buyer's words. It ends with "Do I have that roughly right?"
+
+<Anatomy
+  parts={[
+    { text: 'You are trying to spend less time on meeting notes.', label: 'Project' },
+    { text: ' ' },
+    { text: 'The notes are a regulatory requirement.', label: 'Unavoidable', kind: 'signal' },
+    { text: ' ' },
+    { text: 'You looked at generic AI note takers,', label: 'List of options' },
+    { text: ' ' },
+    { text: 'but they do not connect to your CRM.', label: 'Limitations' },
+  ]}
+  caption="Rob's template, filled in by me with his Jump example."
+/>
+
+<Hot>This is the slide I would write before a spec. If I cannot fill the second line, I should not start the spec.</Hot>
+</Stop>
+
+<Stop skill="desirability-tests">
+Show the two slides and look for "Oh my god, yes", then "How does it work? How do we move forward?" The friend with the physical therapists then went to five more, to make sure the product was not for one person.
+
+<Hot>Five people with the same job is the cheapest way I know to tell a product from a favour for one customer.</Hot>
+</Stop>
+
+<Stop skill="evidence-strength">
+Rob counts only a "pull-shaped action". Enthusiasm does not count, however warm.
+
+<Compare
+  subjects={['Pull', 'No pull']}
+  highlight={0}
+  rows={[
+    { label: 'First reaction', values: ['Wait a second, you can do what?', "That's super interesting"] },
+    { label: 'Next step', values: ['How do we get started?', 'Can you send more information?'] },
+    { label: 'Timing', values: ['I will pay you right now', 'I could see us using this in Q4'] },
+  ]}
+/>
+
+<Hot>"Q4" is the polite form of no. The sooner a team hears it that way, the less it builds for nobody.</Hot>
+</Stop>
+
+<Stop skill="willingness-to-pay">
+With the first customers Rob is "testing willingness to transact versus willingness to pay". Whether they buy at all comes before the price.
+
+<Hot>Papermark's first customers asked to pay before the payment flow was finished. That is the signal Rob means; the price could wait.</Hot>
+</Stop>
+
+<Stop skill="concierge-experiments">
+Sell it service-shaped: "an AI product manager", delivered by the founders "while this thing is working behind the scenes". The customer does not expect a finished platform next week.
+
+<Hot>With AI, the part done by hand shrinks every month. That makes this kind of start less of a trap than it was ten years ago.</Hot>
+</Stop>
+
+<Stop skill="mvp">
+Do not build first: "face the cold wind of reality as soon as possible". One founder came back to a pharma executive two days after the call with a mock-up he had vibe-coded, and the next question was the price.
+
+<Hot>A working mock-up in two days now costs less than a deck. The new risk is the opposite one: it is so cheap that you build it before the call.</Hot>
+</Stop>
+
+<Stop skill="value-proposition">
+Once you know the pull, the pitch is one small sentence: "It sounds like you're looking for something to make a website without all the hassle of a point-and-click thing. Is that roughly it?"
+
+<Hot>The best pitch reuses the words the buyer said ten minutes earlier.</Hot>
+</Stop>
+
+<Stop skill="differentiation">
+Ten times better does not decide it. Unblocked does: Jump was "infinitely better" for advisors because generic note takers did not do the job. Rob tried better UX in HR software, and the buyers did not care.
+
+<Quote text="You could give me a 100x better printer for my house, and I won't buy it, because I'm not blocked." who="Rob Snyder" />
+</Stop>
+
+<Stop skill="pricing">
+The Ls set the range. If the pharma company pays market research consultants about $50,000 a year, ask $50,000 a year. For a big first deal, Rob frames a range as a case study, "80,000" to "up to a million", and lets the buyer react.
+
+<Hot>A price anchored on the option they use today is also the easiest price for the buyer to defend to their own boss.</Hot>
+</Stop>
+
+<Stop skill="strategy-adaptation">
+Five calls with no pull: write a new hypothesis. The Hail Mary question, "Is there anything on your to-do list that you would pay me to do right now?", gave one startup selling to governments its first contract, for job descriptions.
+
+<Hot>The Hail Mary only pays off if the team can deliver something new fast. It is a good argument for a small team and simple tools in the first months.</Hot>
+</Stop>
+
+<Stop skill="channel-selection">
+LinkedIn first, 20 requests a day: a founder's profile "is going to do a lot of lifting". For HVAC companies the message changes: "I worked at my family's plumbing company in high school".
+
+<Hot>The channel follows where the person with the project already is. Rob's numbers are for founders selling to people who live on LinkedIn.</Hot>
+</Stop>
+
+<Stop skill="messaging">
+"Hey, Snoop Dogg invested in us and I thought you'd find it interesting too." One or two sentences, no pitch, to get a call. AI personalisation, in Rob's experience, "looks like Claude wrote it".
+
+<Hot>Every founder has one true, interesting line. Most of them hide it under a value proposition.</Hot>
+</Stop>
+
+<Stop skill="sales-funnels">
+Rob's targets: 100 to 150 requests a week, 30 to 40% accepted, 30 to 50% of those reply, most replies say yes.
+
+<Funnel
+  unit="people"
+  flag={false}
+  steps={[
+    { label: 'Requests', value: 100 },
+    { label: 'Accepted', value: 30 },
+    { label: 'Replied', value: 9 },
+    { label: 'Calls', value: 5 },
+  ]}
+  caption="The low end of his targets: about five calls a week. My arithmetic."
+/>
+
+<Hot>A rate for every step means a bad week points at one fix: few accepts, the profile; no replies, the message.</Hot>
+</Stop>
+
+<Stop skill="product-demos">
+A 30-minute call. "Why did you take the call?", then their words as the agenda, then "May I ask a few questions?", and only at the end a pitch in one sentence. Early on there is nothing to demo; later, the demo is short.
+
+<Hot>"Why did you take the call?" is a question I would use in any user interview, not only in sales.</Hot>
+</Stop>
+
+<Stop skill="lead-qualification">
+Anything that is not "how do we actually move forward on this?" is "just not worth your life force going after". Later, the case study does the qualifying: "You don't look like our case study."
+
+<Hot>This is hardest to do when the calendar is empty, which is exactly when it matters most.</Hot>
+</Stop>
+
+<Stop skill="b2b-trials">
+No design partners, pilots or proofs of concept, unless that is how the buyer buys. A partnership is "a negative signal to the people who actually have pull".
+
+<Quote text="All of their feedback was just them playing Steve Jobs." who="Rob Snyder" context="On design partners who never buy" />
+</Stop>
+
+<Stop skill="activation-events">
+Everyone who buys churns by default. Delivery is finding X, the point after which churn would be weird, and building "a bullet train" so every customer gets there. For Slack, in Mark Roberge's example, X was a number of messages sent early on.
+
+<Flow
+  motion={false}
+  nodes={[
+    { id: 'buy', label: 'Buys', col: 0, row: 0 },
+    { id: 'x', label: 'Reaches X?', col: 1, row: 0, kind: 'decision' },
+    { id: 'stay', label: 'Stays', col: 2, row: 0, tone: 'lit' },
+    { id: 'churn', label: 'Churns', col: 2, row: 1 },
+  ]}
+  edges={[
+    { from: 'buy', to: 'x' },
+    { from: 'x', to: 'stay', label: 'Yes' },
+    { from: 'x', to: 'churn', label: 'No' },
+  ]}
+/>
+
+<Hot>Rob's X is what the Skills Map calls an activation metric. He finds it by hand before anyone measures it.</Hot>
+</Stop>
+
+<Stop skill="aha-moments">
+At Rob's startup, software that helped restaurants keep their staff, X was a warning within two weeks of purchase: someone was about to quit, early enough to keep them. Restaurants that got one "would like go insane" and told their friends.
+
+<Hot>The best aha moments are events the product causes in the customer's world, not screens it shows them.</Hot>
+</Stop>
+
+<Stop skill="guided-setup">
+Do not "send them a login and pray". The founders deliver the first customers themselves, keep asking "are you going to churn now?", and design onboarding around reaching X.
+
+<Hot>Onboarding by hand does not scale, and at this stage that is fine: it is how you learn what the automated version must do.</Hot>
+</Stop>
+
+<Stop skill="meaningful-usage">
+X is "almost never" that people use the product or give it a high NPS. It is a result in their work, after which they cannot live without it.
+
+<Hot>Logins are the easiest number to show and the weakest one to trust.</Hot>
+</Stop>
+
+<Stop skill="churn-analysis">
+"It is unacceptable for you to not figure out why." A horizontal AI workflows product with massive churn saw freight forwarders stay, for one workflow, and rebuilt around them.
+
+<Compare
+  subjects={['Before', 'After']}
+  highlight={1}
+  rows={[
+    { label: 'Customers', values: ['Anyone', 'Freight forwarders'] },
+    { label: 'Price', values: ['Low', 'Very premium'] },
+  ]}
+/>
+
+<Hot>High churn in a horizontal product is a segmentation report nobody has read yet.</Hot>
+</Stop>
+
+<Stop skill="iterate-expand-stop">
+Five calls, then stop and look: any pull? Anything learned? Then go on, follow a lead or write a new hypothesis. Rob has seen the first hypothesis be right "maybe once or twice".
+
+<Hot>Five is small enough to do in a week and big enough to stop telling yourself stories.</Hot>
+</Stop>
+
+<Stop skill="funnel-analysis">
+Rob sees a startup as a factory with three stages that makes one case study, again and again. With the theory of constraints, the slowest stage is "the only thing that matters right now".
+
+<Flow
+  motion={false}
+  nodes={[
+    { id: 'pipeline', label: 'Pipeline', col: 0, row: 0 },
+    { id: 'sales', label: 'Sales', col: 1, row: 0 },
+    { id: 'delivery', label: 'Delivery', col: 2, row: 0 },
+    { id: 'case', label: 'Case study', col: 3, row: 0, tone: 'lit' },
+  ]}
+  edges={[
+    { from: 'pipeline', to: 'sales' },
+    { from: 'sales', to: 'delivery' },
+    { from: 'delivery', to: 'case' },
+  ]}
+/>
+
+<Hot>The most engineering-shaped idea of the episode: profile the system, fix the slowest stage, measure again.</Hot>
+</Stop>
+
+<Stop skill="conversion-metrics">
+"Our close rate is lower than it should be. Okay, cool. That's our bottleneck." Then the team goes all in on the close rate until it moves.
+
+<Hot>"Lower than it should be" needs a target. Rob gives one for outreach; I would want one for the close rate too.</Hot>
+</Stop>
+
+<Stop skill="updating-beliefs">
+Rob, a "mega introvert and over-thinker", thought he was bad at convincing people. Then he saw that pull "exists before and independent of me", and called it "super liberating".
+
+<Hot>It changes the question from "how do I convince them?" to "where are they?". The second question is much easier to work on.</Hot>
+</Stop>
+
+<Stop skill="deciding-under-uncertainty">
+When nothing works: the Hail Mary, and then "goblin mode". A friend flew to a conference and booked 20 meetings; at Teero, the founder's parents went door to door to dental offices. "Break glass in case of emergency."
+
+<Hot>Goblin mode buys information fast when you have no hypothesis left. Doing it all the time just means you never had one.</Hot>
+</Stop>
+
+<Stop skill="opportunity-assessment">
+Inside companies too: a product leader told Rob that their new products that came from customers asking on sales calls all worked. For non-founders, his advice is to learn by trying to sell the thing.
+
+<Hot>Sales calls are the cheapest discovery channel inside a company, and product teams rarely sit in on them.</Hot>
+</Stop>
+
+<Stop skill="competitive-advantage">
+The tar pit: a space with a clear winner and no theory of being different. "Lemlist just built a sales automation tool... so let me just build the exact same thing."
+
+<Hot>"It worked for them" is a fact about their timing and their customers, not about your copy.</Hot>
+</Stop>
