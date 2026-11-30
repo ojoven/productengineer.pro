@@ -23,6 +23,11 @@ inflate pageviews. Automatic replay, copy/form/button capture, identification an
 browser-error capture are not used. Existing Rybbit replay settings do not activate recordings
 without its replay client. Session replay would need a separate masking/URL/privacy design.
 
+Map breadcrumbs and skill chips link to permanent topic pages. Normal clicks still select the
+topic inside the explorer and use the existing `map_used` event. Modified clicks open the topic
+page and use its normal pageview. Shared map URLs retain their filters and highlighted skills.
+This URL change needs no new event or property.
+
 Only `utm_source`, `utm_medium`, `utm_campaign` and `utm_content` with bounded label-like values
 are kept in analytics URLs. Referrers are reduced to their origin. Search text, OAuth parameters,
 full personal maps, individual skill statuses and account IDs are never sent. The approved

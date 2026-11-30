@@ -412,7 +412,7 @@ const jsonld = {
     const chips = learning.length
       ? `<div class="label">Learning now</div><div class="lit-chips">${learning
           .slice(0, LEARNING_CHIPS)
-          .map((skill) => `<a class="chip quiet" href="${urlFor({ ...state, at: skill.id })}" data-go="${skill.id}">${codeOf(skill.id)} ${esc(skill.name)}</a>`)
+          .map((skill) => `<a class="chip quiet" href="${pagePath(skill.id)}" data-go="${skill.id}">${codeOf(skill.id)} ${esc(skill.name)}</a>`)
           .join('')}${more > 0 ? `<button type="button" class="chip quiet" data-progress="learning">+${more} more</button>` : ''}</div>`
       : '';
     return `<div class="you"><div class="label">Your map · ${marked} of ${data.skills.length} marked</div><div class="you-stats">${stats}</div>${chips}${save}</div>`;
@@ -433,7 +433,9 @@ const jsonld = {
     const skill = S.get(at);
     const cap = C.get(skill ? skill.capability : at);
     const terr = T.get(cap ? cap.territory : at);
-    const crumb = (id: string, label: string) => `<a href="${urlFor({ ...state, at: id })}" data-go="${id}">${esc(label)}</a>`;
+    // Expose permanent topic URLs to crawlers and new tabs. Normal clicks still use data-go
+    // to explore in place; urlFor is reserved for browser history and explicitly shared maps.
+    const crumb = (id: string, label: string) => `<a href="${pagePath(id)}" data-go="${id}">${esc(label)}</a>`;
     const sep = '<span class="sep" aria-hidden="true">/</span>';
     const crumbs = ['<a href="/skills-map/" data-go="">Skills Map</a>'];
     if (terr) crumbs.push(crumb(terr.id, `${codeOf(terr.id)} ${terr.name}`));
@@ -486,7 +488,7 @@ const jsonld = {
     const lit = state.lit.filter((id) => S.has(id) || C.has(id) || T.has(id));
     $('ex-lit').innerHTML = lit.length
       ? `<div class="label">Lit on this map, in order</div><div class="lit-chips">${lit
-          .map((id) => `<a class="chip" href="${urlFor({ ...state, at: id })}" data-go="${id}">${codeOf(id)} ${esc(nameOf(id))}</a>`)
+          .map((id) => `<a class="chip" href="${pagePath(id)}" data-go="${id}">${codeOf(id)} ${esc(nameOf(id))}</a>`)
           .join('')}</div><div class="btn-row"><button class="btn small" type="button" id="ex-copy">Copy link</button><button class="btn small" type="button" id="ex-clear">Clear</button></div>`
       : '';
     $('ex-copy')?.addEventListener('click', async () => {

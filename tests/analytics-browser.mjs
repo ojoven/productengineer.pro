@@ -93,6 +93,27 @@ try {
   await goto(p, '/skills-map/');
   await p.locator('#ex-progress').selectOption('learning'); await wait(p, 'map_used', 1);
   assert.equal(named('map_used').at(-1).props.mode, 'personal'); checks++;
+
+  await goto(p, '/skills-map/?lit=sample-size,funnel-analysis');
+  const learnedHref = await p.locator('.you .chip[data-go]').first().getAttribute('href');
+  assert.ok(learnedHref.startsWith('/skills-map/') && !learnedHref.includes('?'));
+  const litChip = p.locator('#ex-lit a[data-go="sample-size"]');
+  const samplePath = '/skills-map/measurement/experiment-design/sample-size/';
+  assert.equal(await litChip.getAttribute('href'), samplePath);
+  const beforeMapSelection = named('map_used').length;
+  await litChip.focus(); await p.keyboard.press('Enter'); await wait(p, 'map_used', beforeMapSelection + 1);
+  assert.equal(new URL(p.url()).searchParams.get('at'), 'sample-size');
+  assert.equal(new URL(p.url()).searchParams.get('lit'), 'sample-size,funnel-analysis');
+  assert.equal(await p.locator('#ex-crumbs a[data-go="measurement"]').getAttribute('href'), '/skills-map/measurement/');
+  assert.equal(await p.locator('#ex-panel a[href*="?"]').count(), 0, 'Map navigation must not expose combinations of query parameters');
+  await p.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async value => { window.copiedMapLink = value; } } }));
+  await p.locator('#ex-copy').click();
+  assert.equal(new URL(await p.evaluate(() => window.copiedMapLink)).searchParams.get('lit'), 'sample-size,funnel-analysis');
+  const topicOpened = ctx.waitForEvent('page');
+  await p.locator('#ex-lit a[data-go="sample-size"]').click({ modifiers: ['Control'] });
+  const topic = await topicOpened; await topic.waitForLoadState('domcontentloaded');
+  assert.equal(new URL(topic.url()).pathname, samplePath); await topic.close(); checks++;
+
   await goto(p, '/me/');
   await p.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => {} } }));
   await p.locator('[data-copy="mcp-url"]').click(); await wait(p, 'setup_command_copied', 1);
