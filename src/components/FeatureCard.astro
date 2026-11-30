@@ -1,7 +1,7 @@
 ---
 // One published fieldwork entry, shown large: who and what it is about, the title and summary,
-// the territories it covers and the map with its skills lit. For the Fieldwork page while there
-// are only a few entries.
+// the territories it covers and the map with its skills lit. For the In practice page while there
+// are only a few entries, and the latest two on the home page.
 import MapFigure from './MapFigure.astro';
 import { atlas, code } from '../lib/atlas.ts';
 import { isMapKind } from '../editorial/schema.ts';
@@ -9,8 +9,11 @@ import { KIND, entryTerritories, formatDate, itemDate, itemPath, readingMinutes,
 
 interface Props {
   entry: Item;
+  /** 3 when the card sits under a section's h2, as on the home page */
+  level?: 2 | 3;
 }
-const { entry } = Astro.props;
+const { entry, level = 2 } = Astro.props;
+const Title = `h${level}` as 'h2' | 'h3';
 const d = entry.data;
 const subjects = 'subjects' in d ? d.subjects : [];
 const person = 'person' in d ? d.person : undefined;
@@ -41,7 +44,7 @@ const read = isMapKind(d.kind) ? 'Read the profile' : `Read the ${KIND[d.kind].t
         </div>
       )
     }
-    <h2 class="feature-title"><a href={itemPath(entry)}>{d.title}</a></h2>
+    <Title class="feature-title"><a href={itemPath(entry)}>{d.title}</a></Title>
     <p class="feature-summary">{d.summary}</p>
     {
       territories.length > 0 && (
