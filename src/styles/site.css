@@ -520,6 +520,41 @@ h3 {
   margin: 0;
   position: relative;
 }
+
+/* ---- map zoom between pages: src/scripts/map-zoom.js keeps the transition only from one map to
+   another and animates the two map snapshots. The rest of the page cross-fades. The opt-in
+   (@view-transition) is inline in Base.astro. */
+/* its own group, painted above the map, so a map near the top never covers the header */
+html.map-zoom .site-header {
+  view-transition-name: site-header;
+}
+html.map-zoom::view-transition-group(map) {
+  animation-duration: 0.48s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+html.map-zoom::view-transition-image-pair(map) {
+  overflow: hidden;
+}
+/* soft edges while the map zooms: the new map dims other areas, so a hard edge would show
+   where the two views meet. The script animates the width of the soft edge. */
+@property --map-feather {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+html.map-zoom::view-transition-old(map),
+html.map-zoom::view-transition-new(map) {
+  animation: none;
+  mix-blend-mode: normal;
+  transform-origin: 0 0;
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--map-feather), #000 calc(100% - var(--map-feather)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--map-feather), #000 calc(100% - var(--map-feather)), transparent);
+  mask-composite: intersect;
+}
+html.map-zoom-out::view-transition-old(map) {
+  z-index: 1;
+}
 .map .open {
   position: absolute;
   right: 0;

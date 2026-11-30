@@ -12,6 +12,8 @@ import '../styles/site.css';
 import sansFont from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
 import condFont from '@fontsource/ibm-plex-sans-condensed/files/ibm-plex-sans-condensed-latin-600-normal.woff2?url';
 import { mapCss } from '../atlas/map-css.ts';
+// A classic script in <head>: the map zoom between pages must listen before the first frame.
+import mapZoom from '../scripts/map-zoom.js?raw';
 import { SITE } from '../site.ts';
 import { clip } from '../lib/seo.ts';
 
@@ -52,6 +54,10 @@ const ogImage = new URL(image ?? '/og/default.jpg', SITE.url).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Opt in to the map zoom between pages (src/scripts/map-zoom.js). Inline and before any
+        script: when Chrome computes styles before site.css loads and finds no opt-in, it drops
+        the transition. */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -82,6 +88,7 @@ const ogImage = new URL(image ?? '/og/default.jpg', SITE.url).href;
       if (/(?:^|;\s*)pe_auth=1(?:;|$)/.test(document.cookie)) document.documentElement.classList.add('signed-in');
     </script>
     <style is:inline set:html={mapCss()}></style>
+    <script is:inline set:html={mapZoom}></script>
   </head>
   <body class={bodyClass}>
     <a class="skip" href="#main">Skip to content</a>

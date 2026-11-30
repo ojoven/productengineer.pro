@@ -153,7 +153,7 @@ const jsonld = {
       <aside aria-label="Where it sits" style="padding-top:28px">
         <div>
           <div class="pane-head"><span class="label">Where it sits</span><span class="label">{code(c.id)}</span></div>
-          <MapFigure focus={s.id} selected={s.id} width={520} height={400} legend={false} />
+          <MapFigure focus={s.id} selected={s.id} width={520} height={400} legend={false} zoom />
           <div class="label" style="margin:22px 0 4px">{c.skills.length} skills in {c.name}</div>
           <SkillRows skills={c.skills.map(skill)} compact />
           {
